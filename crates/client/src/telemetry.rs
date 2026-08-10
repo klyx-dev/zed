@@ -111,6 +111,10 @@ pub fn os_name() -> String {
     {
         "macOS".to_string()
     }
+    #[cfg(target_os = "android")]
+    {
+        "Android".to_string()
+    }
     #[cfg(target_os = "linux")]
     {
         format!("Linux {}", gpui::guess_compositor())
@@ -164,6 +168,9 @@ pub fn os_version() -> String {
                "".to_string()
            };
            util::parse_os_release(&content).unwrap_or_else(|| "unknown".to_string())
+       }
+       target_os = "android" => {
+           "unknown".to_string()
        }
        target_os = "windows" => {
            let mut info = unsafe { std::mem::zeroed() };
